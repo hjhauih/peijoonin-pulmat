@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Matikkapulmat">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🧮%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%236c4cf1'/%3E%3Ctext x='50' y='76' text-anchor='middle' font-size='72'%3E🧮%3C/text%3E%3C/svg%3E">
+<title>Peijoonin Pulmat</title>
+<style>
+:root{--bg:#f4f1ff;--card:#fff;--tx:#1d1b2e;--mu:#6b6a80;--ac:#6c4cf1;--ok:#22a06b;--bad:#e5484d;--line:#e6e2f7;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12111c;--card:#1d1b2e;--tx:#f1effa;--mu:#9c9ab5;--ac:#8f78ff;--line:#2e2b45}}
+:root[data-theme="dark"]{--bg:#12111c;--card:#1d1b2e;--tx:#f1effa;--mu:#9c9ab5;--ac:#8f78ff;--line:#2e2b45}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+main{max-width:480px;margin:0 auto;padding:16px 16px 40px}
+h1{font-size:22px;margin:8px 0 14px;text-align:center;letter-spacing:-.3px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:14px}
+.stats{display:flex;gap:12px}.stat{flex:1;text-align:center}.stat b{display:block;font-size:34px;line-height:1.1}.stat span{font-size:13px;color:var(--mu)}
+.lbl{font-size:13px;color:var(--mu);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+.q{font-size:24px;white-space:pre-line;font-weight:700;margin:10px 0 16px;line-height:1.25;word-break:break-word}
+input{width:100%;font-size:28px;text-align:center;padding:12px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--tx);font-family:inherit}
+input:focus{outline:none;border-color:var(--ac)}
+button.main{width:100%;margin-top:12px;font-size:18px;font-weight:700;padding:14px;border:0;border-radius:14px;background:var(--ac);color:#fff;font-family:inherit}
+button.main:disabled{opacity:.5}
+#xp{padding:0 18px;margin:0 -18px}
+#pq,#xq{display:block;margin:10px auto 16px;border-radius:14px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;pointer-events:none}
+.msg{min-height:24px;margin-top:10px;text-align:center;font-weight:600}
+.shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}
+.cal div.h{text-align:center;font-size:12px;color:var(--mu)}
+.cal button{aspect-ratio:1;border-radius:12px;border:2px solid transparent;font-size:15px;font-weight:600;font-family:inherit;background:var(--bg);color:var(--tx)}
+.cal .ok{background:var(--ok);color:#fff}.cal .miss{background:transparent;border-color:var(--bad);color:var(--bad)}.cal .fut,.cal .pre{opacity:.3}.cal .sel{box-shadow:0 0 0 3px var(--ac)}.cal .tod{border-color:var(--ac)}
+.hint{font-size:14px;color:var(--mu);margin:10px 0 0;line-height:1.4}
+.back{background:none;border:0;color:var(--ac);font-size:15px;font-weight:600;padding:0 0 6px;font-family:inherit}
+.av{display:block;width:84px;height:84px;border-radius:50%;object-fit:cover;margin:4px auto 0;border:3px solid var(--ac)}
+</style>
+</head>
+<body>
+<main>
+<img class="av" id="av" alt="Peijooni" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='50' fill='%236c4cf1'/%3E%3Ctext x='50' y='76' text-anchor='middle' font-size='72'%3E🧮%3C/text%3E%3C/svg%3E">
+<h1>🧮 Peijoonin Matematiikka Pulmat</h1>
+<p class="hint" style="text-align:center;margin:-6px 0 14px">Diplomi-insinöörin vaikeustaso · vastaukset ovat kokonaislukuja</p>
+<div class="card stats">
+<div class="stat"><b>🔥 <span id="st" style="font-size:inherit;color:inherit">0</span></b><span>päivän putki</span></div>
+<div class="stat"><b>🏆 <span id="best" style="font-size:inherit;color:inherit">0</span></b><span>ennätys</span></div>
+</div>
+<div class="card" id="pc">
+<button class="back" id="back" hidden>← Takaisin tähän päivään</button>
+<div class="lbl" id="pt"></div><div class="lbl" id="ph" style="margin-top:12px;text-transform:none"></div>
+<canvas id="pq" role="img" aria-label="Pulman tehtävä kuvana"></canvas>
+<input id="in" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="Vastaus">
+<button class="main" id="go">Tarkista</button><div class="msg" id="msg"></div>
+</div>
+<div class="card">
+<div class="lbl">Lisätehtävät · <span id="xn">0</span> ratkaistu</div>
+<p class="hint" style="margin:6px 0 0">Vapaaehtoisia pulmia niille, jotka haluavat lisää. Eivät vaikuta putkeen.</p>
+<div id="xp" hidden>
+<canvas id="xq" role="img" aria-label="Lisätehtävä kuvana"></canvas>
+<input id="xi" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="Vastaus">
+<button class="main" id="xg">Tarkista</button>
+</div>
+<div class="msg" id="xm"></div>
+<button class="main" id="xb" style="margin-top:0">Uusi lisätehtävä</button>
+</div>
+<div class="card">
+<div class="lbl">Kalenteri</div><div class="cal" id="cal"></div><p class="hint" id="hint"></p>
+</div>
+<div class="card">
+<div class="lbl">🔔 Päivittäinen muistutus klo 20:00</div>
+<p class="hint" style="margin:6px 0 10px">Selainappi ei voi itse lisätä muistutusta iPhonen Muistutuksiin, mutta se onnistuu puolessa minuutissa.</p>
+<button class="main" id="nb" style="margin-top:0">Näytä ohjeet</button>
+<div id="nh" hidden>
+<ol style="padding-left:20px;margin:14px 0 4px;line-height:1.55;font-size:15px">
+<li>Avaa <b>Muistutukset</b> ja luo uusi muistutus. Kirjoita teksti: <b>Bozoni älä unohda päivän pulmaa!</b></li>
+<li>Napauta muistutuksen ⓘ-painiketta. Kytke <b>Päivämäärä</b> päälle ja <b>Aika</b> päälle ja valitse <b>20:00</b>.</li>
+<li>Valitse <b>Toista</b> → <b>Päivittäin</b>. Valmis!</li>
+</ol>
+<p class="hint">Vaihtoehto: Oikotiet → Automaatio → uusi → Vuorokaudenaika 20:00, päivittäin → toiminto ”Näytä ilmoitus” → Suorita heti.</p>
+<button class="main" id="nc">Kopioi viesti</button><div class="msg" id="nm"></div>
+</div>
+</div>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const WD=['su','ma','ti','ke','to','pe','la'];
+const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const parse=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
+const add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const fmt=k=>{const d=parse(k);return WD[d.getDay()]+' '+d.getDate()+'.'+(d.getMonth()+1)+'.'};
+const today=key(new Date());
+let S=null;
+try{S=JSON.parse(localStorage.getItem('pmp1'))}catch(e){}
+if(!S||!S.done)S={start:today,done:{}};
+function save(){try{localStorage.setItem('pmp1',JSON.stringify(S))}catch(e){}}
+save();
+function rng(k){let h=2166136261;for(const c of 'pmp'+k){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}let a=h>>>0;
+return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function puzzle(k){const r=rng(k),n=(a,b)=>a+Math.floor(r()*(b-a+1)),t=n(0,9);
+const sup=v=>String(v).split('').map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]).join('');
+if(t==0){const a=n(2,6),b=n(2,9),c=n(1,9),x=n(2,5);return{h:'Derivaatta · laske f′('+x+')',q:`f(x) = ${a}x³ + ${b}x² + ${c}x`,a:3*a*x*x+2*b*x+c}}
+if(t==1){const a=n(1,5),b=n(1,6),x=n(2,4);return{h:'Integraali',q:`∫₀${sup(x)} (${3*a}x² + ${2*b}x) dx`,a:a*x**3+b*x*x}}
+if(t==2){let m=[0,1,2].map(()=>[0,1,2].map(()=>n(0,5)));const D=m=>m[0][0]*(m[1][1]*m[2][2]-m[1][2]*m[2][1])-m[0][1]*(m[1][0]*m[2][2]-m[1][2]*m[2][0])+m[0][2]*(m[1][0]*m[2][1]-m[1][1]*m[2][0]);let d=D(m);if(d<0){m=[m[1],m[0],m[2]];d=-d}return{h:'Lineaarialgebra · determinantti',q:m.map(x=>'│ '+x.join('   ')+' │').join('\n'),a:d}}
+if(t==3){const a=n(1,6),b=n(1,6),c=n(1,6),d=n(1,6);return{h:'Kompleksiluvut',q:`|z₁·z₂|², kun\nz₁ = ${a} + ${b}i,  z₂ = ${c} + ${d}i`,a:(a*a+b*b)*(c*c+d*d)}}
+if(t==4){const N=n(8,20);return{h:'Summa',q:`Σ n²,  n = 1 … ${N}`,a:N*(N+1)*(2*N+1)/6}}
+if(t==5){const a=n(2,9),b=n(2,9);return{h:'Raja-arvo',q:`lim (x→0)  sin(${a}x)·tan(${b}x) / x²`,a:a*b}}
+if(t==6){const r1=n(1,6),r2=r1+n(1,5);return{h:'Differentiaaliyhtälö',q:`y″ − ${r1+r2}y′ + ${r1*r2}y = 0\nSuurempi karakteristinen juuri?`,a:r2}}
+if(t==7){const p=n(2,9),q=n(1,8);return{h:'Suurin ominaisarvo',q:`A =  │ ${p}  ${q} │\n        │ ${q}  ${p} │`,a:p+q}}
+if(t==8){const N=n(9,15),K=n(3,5);let c=1;for(let i=1;i<=K;i++)c=c*(N-K+i)/i;return{h:'Kombinatoriikka',q:`C(${N}, ${K}) = ?`,a:c}}
+if(t==9){const a=n(1,4),p=n(1,3),q=n(1,3);return{h:'Osittaisderivaatta',q:`f(x, y) = ${a}x²y³\n∂²f/∂x∂y pisteessä (${p}, ${q})`,a:6*a*p*q*q}}}
+function puzzleOld(k){const r=rng(k),n=(a,b)=>a+Math.floor(r()*(b-a+1));const t=n(0,5);
+if(t==0){const a=n(6,12),b=n(6,12),c=n(5,40);return{h:'Laske',q:`${a} × ${b} + ${c}`,a:a*b+c}}
+if(t==1){const a=n(3,15),b=n(2,12),c=n(3,9);return{h:'Laske',q:`(${a} + ${b}) × ${c}`,a:(a+b)*c}}
+if(t==2){const x=n(8,60),a=n(5,50);return{h:'Mikä luku puuttuu?',q:`□ + ${a} = ${x+a}`,a:x}}
+if(t==3){const a=n(2,20),d=n(3,12);return{h:'Jatka lukujonoa',q:[0,1,2,3].map(i=>a+i*d).join(', ')+', ?',a:a+4*d}}
+if(t==4){const p=[10,20,25,50][n(0,3)],b=n(2,25)*20;return{h:'Prosenttilasku',q:`${p} % luvusta ${b}`,a:b*p/100}}
+const a=n(1,4),m=n(2,3);return{h:'Jatka lukujonoa',q:[0,1,2,3].map(i=>a*m**i).join(', ')+', ?',a:a*m**4}}
+function drawQ(p,cv){
+const c=cv||$('#pq'),ctx=c.getContext('2d'),dpr=Math.min(window.devicePixelRatio||1,3);
+const W=Math.max(240,c.parentElement.clientWidth-36),F='"Times New Roman",Times,serif',G=[];
+for(const L of p.q.split('\n')){
+const i=L.indexOf('│');
+if(i<0){G.push({t:L});continue}
+const row=L.slice(i).replace(/│/g,'').trim().split(/\s+/),lab=L.slice(0,i).trim(),g=G[G.length-1];
+if(g&&g.m){g.m.push(row);if(lab)g.lab=lab}else G.push({m:[row],lab})
+}
+const colw=g=>Math.max(...g.m.flat().map(s=>ctx.measureText(s).width))+26;
+const meas=fs=>{ctx.font=`italic ${fs}px ${F}`;let mw=0;for(const g of G){mw=Math.max(mw,g.t!==undefined?ctx.measureText(g.t).width:(g.lab?ctx.measureText(g.lab).width+18:0)+colw(g)*g.m[0].length+40)}return mw};
+const fs=28*Math.min(1,(W-24)/meas(28)),LH=fs*1.5;
+let H=58;for(const g of G)H+=(g.m?g.m.length*LH+10:LH);
+c.width=W*dpr;c.height=H*dpr;c.style.width=W+'px';c.style.height=H+'px';
+ctx.scale(dpr,dpr);ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
+ctx.textAlign='center';ctx.textBaseline='middle';
+ctx.fillStyle='#8f8fa8';ctx.font='14px -apple-system,sans-serif';ctx.fillText(p.h,W/2,22);
+ctx.fillStyle='#fff';ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.font=`italic ${fs}px ${F}`;
+let y=44;
+for(const g of G){
+if(g.t!==undefined){ctx.fillText(g.t,W/2,y+LH/2);y+=LH;continue}
+y+=5;
+const rows=g.m.length,cols=g.m[0].length,cw=colw(g),lw=g.lab?ctx.measureText(g.lab).width+18:0,x0=(W-(lw+cw*cols+40))/2,h=rows*LH,mx=x0+lw+20,rx=mx+cw*cols;
+if(g.lab){ctx.textAlign='left';ctx.fillText(g.lab,x0,y+h/2);ctx.textAlign='center'}
+ctx.beginPath();ctx.moveTo(mx,y);ctx.quadraticCurveTo(mx-14,y+h/2,mx,y+h);ctx.moveTo(rx,y);ctx.quadraticCurveTo(rx+14,y+h/2,rx,y+h);ctx.stroke();
+g.m.forEach((r,i)=>r.forEach((s,j)=>ctx.fillText(s,mx+cw*j+cw/2,y+i*LH+LH/2)));
+y+=h+5;
+}
+ctx.strokeStyle='rgba(255,255,255,.10)';ctx.lineWidth=1;
+for(let i=0;i<4;i++){ctx.beginPath();ctx.moveTo(0,Math.random()*H);ctx.lineTo(W,Math.random()*H);ctx.stroke()}
+for(let i=0;i<260;i++){ctx.fillStyle=`rgba(255,255,255,${Math.random()*.18})`;ctx.fillRect(Math.random()*W,Math.random()*H,1.5,1.5)}
+}
+function streak(){let d=new Date();if(!S.done[key(d)])d=add(d,-1);let c=0;while(S.done[key(d)]){c++;d=add(d,-1)}return c}
+function best(){let b=0,c=0;for(let d=parse(S.start);key(d)<=today;d=add(d,1)){if(S.done[key(d)]){c++;b=Math.max(b,c)}else c=0}return b}
+const isMiss=k=>k>=S.start&&k<today&&!S.done[k]&&k>=key(add(new Date(),-30));
+let sel=today;
+function render(){
+const sd=!!S.done[today],rep=sel!==today,done=!!S.done[sel],p=puzzle(sel);
+$('#st').textContent=streak();$('#best').textContent=best();
+$('#pt').textContent=(rep?'Korjaus · ':'Päivän pulma · ')+fmt(sel);
+$('#ph').textContent='';drawQ(p);
+$('#back').hidden=!rep;
+const inp=$('#in');inp.disabled=done;$('#go').disabled=done;
+inp.value=done?String(p.a):'';
+if(done)$('#msg').textContent='Tehty ✓';
+const now=new Date(),mon=add(now,-((now.getDay()+6)%7)-21);
+let h=['ma','ti','ke','to','pe','la','su'].map(x=>`<div class="h">${x}</div>`).join('');
+for(let i=0;i<28;i++){
+const d=add(mon,i),k=key(d);let c='';
+if(k>today)c='fut';else if(k<S.start)c='pre';else if(S.done[k])c='ok';else if(isMiss(k))c='miss';else c='pre';
+if(k===today)c+=' tod';if(k===sel)c+=' sel';
+h+=`<button class="${c}" data-k="${k}">${d.getDate()}</button>`;
+}
+$('#cal').innerHTML=h;
+const ms=[...Array(31)].map((_,i)=>key(add(now,-i-1))).filter(isMiss).length;
+$('#hint').textContent=ms===0?'Ei unohtuneita päiviä. Hienoa! Vihreä = tehty.'
+:sd?`Unohtuneita päiviä: ${ms}. Napauta punaista päivää ja ratkaise sen pulma.`
+:`Unohtuneita päiviä: ${ms}. Ratkaise ensin tämän päivän pulma, niin voit korjata unohtuneet päivät.`;
+}
+function check(){
+const p=puzzle(sel),v=parseInt($('#in').value.trim(),10),m=$('#msg');
+if(isNaN(v)){m.textContent='Kirjoita vastaus ensin.';return}
+if(v===p.a){
+const rep=sel!==today;S.done[sel]={t:rep?'r':'d'};save();
+m.style.color='var(--ok)';m.textContent=rep?'🎉 Päivä korjattu! Putki kasvoi.':'🎉 Oikein! Hyvä Peijooni!';
+if(rep){setTimeout(()=>{sel=today;m.textContent='';render()},1400)}
+render();
+}else{
+m.style.color='var(--bad)';m.textContent='Ei ihan, yritä uudelleen.';
+const i=$('#in');i.classList.remove('shake');void i.offsetWidth;i.classList.add('shake');
+}}
+$('#go').onclick=check;
+$('#in').addEventListener('keydown',e=>{if(e.key==='Enter')check()});
+$('#back').onclick=()=>{sel=today;$('#msg').textContent='';render()};
+$('#cal').onclick=e=>{
+const b=e.target.closest('button');if(!b)return;const k=b.dataset.k,m=$('#msg');
+m.style.color='var(--mu)';
+if(k===today){sel=today;m.textContent=''}
+else if(isMiss(k)){
+if(!S.done[today]){m.textContent='Tee ensin tämän päivän pulma, sitten voit korjata '+fmt(k)+'.';return}
+sel=k;m.textContent='';
+}else if(S.done[k]){m.textContent=fmt(k)+' on jo tehty ✓';return}
+else return;
+render();
+};
+$('#nb').onclick=()=>{const h=$('#nh');h.hidden=!h.hidden;$('#nb').textContent=h.hidden?'Näytä ohjeet':'Piilota ohjeet'};
+$('#nc').onclick=async()=>{const m=$('#nm'),t='Bozoni älä unohda päivän pulmaa!';
+try{await navigator.clipboard.writeText(t);m.style.color='var(--ok)';m.textContent='Viesti kopioitu ✓'}
+catch(e){m.style.color='var(--mu)';m.textContent='Kopiointi ei onnistunut, kirjoita viesti itse.'}};
+let xk=null,xs=0;
+try{xs=+localStorage.getItem('pmpx')||0}catch(e){}
+$('#xn').textContent=xs;
+$('#xb').onclick=()=>{xk='x'+Date.now().toString(36)+Math.floor(Math.random()*1e4);$('#xp').hidden=false;$('#xi').value='';$('#xm').textContent='';$('#xb').textContent='Ohita, hae uusi';drawQ(puzzle(xk),$('#xq'))};
+function xcheck(){
+if(!xk)return;const v=parseInt($('#xi').value.trim(),10),m=$('#xm');
+if(isNaN(v)){m.style.color='var(--mu)';m.textContent='Kirjoita vastaus ensin.';return}
+if(v===puzzle(xk).a){xs++;try{localStorage.setItem('pmpx',String(xs))}catch(e){}
+$('#xn').textContent=xs;xk=null;$('#xp').hidden=true;$('#xb').textContent='Uusi lisätehtävä';
+m.style.color='var(--ok)';m.textContent='🎉 Oikein! Lisätehtäviä yhteensä: '+xs}
+else{m.style.color='var(--bad)';m.textContent='Ei ihan, yritä uudelleen.';const i=$('#xi');i.classList.remove('shake');void i.offsetWidth;i.classList.add('shake')}
+}
+$('#xg').onclick=xcheck;
+$('#xi').addEventListener('keydown',e=>{if(e.key==='Enter')xcheck()});
+window.addEventListener('resize',()=>{drawQ(puzzle(sel));if(xk)drawQ(puzzle(xk),$('#xq'))});
+render();
+</script>
+</body>
+</html>
